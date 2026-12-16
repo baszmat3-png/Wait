@@ -1,5 +1,5 @@
 const http=require('http'),fs=require('fs'),path=require('path'),crypto=require('crypto');
-const PORT=+process.env.PORT||3000,PIN=process.env.ADMIN_PIN||'1234',F=path.join(__dirname,'data.json'),PUB=path.join(__dirname,'public');
+const PORT=+process.env.PORT||3000,PIN=process.env.ADMIN_PIN||'1234',F=path.join(process.env.DATA_DIR||__dirname,'data.json'),PUB=path.join(__dirname,'public');
 let db={settings:{slug:'tannour-thyme',name:'Tannour & Thyme',color:'#AF6A3B',open:true,grace:5,mode:'schedule',hours:Array.from({length:7},()=>({on:true,from:'12:00',to:'00:30'}))},entries:[]};
 try{db=JSON.parse(fs.readFileSync(F))}catch{}
 const save=()=>fs.writeFileSync(F,JSON.stringify(db));
